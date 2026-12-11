@@ -4,7 +4,7 @@ local base_info = {
 }
 
 -- DEFS_MISCS
-local defs = {
+defs = {
         groupID = 220115001,
         cutSceneID = 201902
 }
