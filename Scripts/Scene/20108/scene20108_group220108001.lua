@@ -11,7 +11,7 @@ local base_info = {
 
 -- 怪物
 monsters = {
-	{ config_id = 1001, monster_id = 29040102, pos = { x = 518.625, y = 74.167, z = 461.735 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1, mark_flag = 16 }
+	{ config_id = 1001, monster_id = 29040102, pose_id = 1, pos = { x = 518.625, y = 74.167, z = 461.735 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1, mark_flag = 16 }
 }
 
 -- NPC

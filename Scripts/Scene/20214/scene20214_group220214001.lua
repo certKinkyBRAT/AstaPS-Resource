@@ -6,7 +6,7 @@ local base_info = {
 -- DEFS_MISCS
 local defs = {
     groupID = 220214001,
-    cutSceneID = 152
+    cutSceneID = 157
 }
 
 --================================================================
@@ -17,8 +17,8 @@ local defs = {
 
 -- 怪物
 monsters = {
-    { config_id = 1002, monster_id = 29100102, pos = { x = 128.327, y = 528.099, z = 839.76 }, rot = { x = 0, y = 313.535, z = 0 }, level = 1, title_id = 191, special_name_id = 2019101 },
-    { config_id = 1007, monster_id = 29100104, pos = { x = 148.427, y = 527.966, z = 828.579 }, rot = { x = 0, y = 300.606, z = 0 }, level = 1, title_id = 10380, special_name_id = 10316 }
+    { config_id = 1002, monster_id = 29100102, pose_id = 1, pos = { x = 128.327, y = 528.099, z = 839.76 }, rot = { x = 0, y = 313.535, z = 0 }, level = 1, title_id = 191, special_name_id = 2019101 },
+    { config_id = 1007, monster_id = 29100104, pose_id = 1, pos = { x = 148.427, y = 527.966, z = 828.579 }, rot = { x = 0, y = 300.606, z = 0 }, level = 1, title_id = 10380, special_name_id = 10316 }
 }
 
 -- NPC
@@ -61,6 +61,8 @@ triggers = {
 --================================================================
 
 -- 初始化时创建
+variables = { { config_id = 1, name = "phase_two", value = 0, no_refresh = false } }
+
 init_config = {
     suite = 1,
     end_suite = 0,
@@ -103,7 +105,7 @@ suites = {
 -- 触发条件
 function condition_EVENT_SPECIFIC_MONSTER_HP_CHANGE_1002(context, evt)
     -- 血量百分比 ≤ 10% 时触发
-    if evt.type ~= EventType.EVENT_SPECIFIC_MONSTER_HP_CHANGE or evt.param3 > 10 then
+    if evt.param1 ~= 1002 or evt.param3 > 10 then
         return false
     end
 
@@ -112,6 +114,8 @@ end
 
 -- 触发操作
 function action_EVENT_SPECIFIC_MONSTER_HP_CHANGE_1002(context, evt)
+    if ScriptLib.GetGroupVariableValue(context, "phase_two") == 1 then return 0 end
+    ScriptLib.SetGroupVariableValue(context, "phase_two", 1)
     -- 移除第一阶段suite
 	ScriptLib.RemoveExtraGroupSuite(context, defs.groupID, 1)
 
@@ -160,4 +164,12 @@ function action_EVENT_GADGET_STATE_CHANGE_1019(context, evt)
     ScriptLib.CreateGadget(context, { config_id = 1020 })
 
     return 0
+end
+
+function condition_EVENT_ANY_MONSTER_DIE_1001(context, evt)
+    return evt.param1 == 1002
+end
+
+function action_EVENT_ANY_MONSTER_DIE_1001(context, evt)
+    return action_EVENT_SPECIFIC_MONSTER_HP_CHANGE_1002(context, evt)
 end

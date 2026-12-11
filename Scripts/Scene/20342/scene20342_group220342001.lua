@@ -15,8 +15,8 @@ local defs = {
 
 -- 怪物
 monsters = {
-	{ config_id = 1001, monster_id = 29150101, pos = { x = 500.389, y = 250.014, z = 1489.259 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1, title_id = 231, special_name_id = 2024101 },
-	{ config_id = 1002, monster_id = 29150102, pos = { x = 500.328, y = 250.014, z = 1506.259 }, rot = { x = 0.000, y = 180.000, z = 0.000 }, level = 1, title_id = 231, special_name_id = 2024101 }
+	{ config_id = 1001, monster_id = 29150101, pose_id = 101, pos = { x = 500.389, y = 250.014, z = 1489.259 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1, title_id = 231, special_name_id = 2024101 },
+	{ config_id = 1002, monster_id = 29150102, pose_id = 201, pos = { x = 500.328, y = 250.014, z = 1506.259 }, rot = { x = 0.000, y = 180.000, z = 0.000 }, level = 1, title_id = 231, special_name_id = 2024101 }
 }
 
 -- NPC
@@ -26,8 +26,6 @@ npcs = {
 -- 装置
 gadgets = {
 	{ config_id = 1004, gadget_id = 70360001, pos = { x = 499.428, y = 250.009, z = 1498.176 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1 },
-	-- 跳转
-	{ config_id = 1014, gadget_id = 70800930, pos = { x = 500.269, y = 250.014, z = 1497.917 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1 },
 	{ config_id = 1005, gadget_id = 70210106, pos = { x = 499.428, y = 250.009, z = 1498.176 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1, drop_tag = "博士", persistent = true, boss_chest = { monster_config_id = 1002, resin=60, life_time = 1800, take_num = 1} }
 }
 
@@ -37,10 +35,11 @@ regions = {
 
 -- 触发器
 triggers = {
+    { config_id = 1001020, name = "STAGE_ONE_FINISH", event = EventType.EVENT_LUA_NOTIFY, source = "DrDataStage01", condition = "", action = "finish_dr_data_stage" },
+    { config_id = 1001021, name = "STAGE_TWO_FINISH", event = EventType.EVENT_LUA_NOTIFY, source = "DrDataStage02", condition = "", action = "finish_dr_data_stage" },
     { config_id = 1001001, name = "ANY_MONSTER_DIE_1001", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_EVENT_ANY_MONSTER_DIE_1001", action = "action_EVENT_ANY_MONSTER_DIE_1001" },
 	{ config_id = 1001002, name = "ANY_MONSTER_DIE_1002", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_EVENT_ANY_MONSTER_DIE_1002", action = "action_EVENT_ANY_MONSTER_DIE_1002" },
 	{ config_id = 1001003, name = "GADGET_STATE_CHANGE_1003", event = EventType.EVENT_GADGET_STATE_CHANGE, source = "", condition = "condition_EVENT_GADGET_STATE_CHANGE_1003", action = "action_EVENT_GADGET_STATE_CHANGE_1003" },
-	{ config_id = 1001004, name = "REMOVE_GADGET_1014", event = EventType.EVENT_TIMER_EVENT, source = "remove", condition = "", action = "action_REMOVE_GADGET_1014" }
 }
 
 -- 点位
@@ -81,16 +80,16 @@ suites = {
 		monsters = { 1001 },
 		gadgets = { },
 		regions = { },
-		triggers = { "ANY_MONSTER_DIE_1001" },
+		triggers = { "STAGE_ONE_FINISH", "ANY_MONSTER_DIE_1001" },
 		rand_weight = 100
 	},
 	{
         -- suite_id = 2,
     	-- description = ,
     	monsters = { 1002 },
-    	gadgets = { 1004, 1014 },
+        gadgets = { 1004 },
     	regions = { },
-    	triggers = { "ANY_MONSTER_DIE_1002", "GADGET_STATE_CHANGE_1003", "REMOVE_GADGET_1014" },
+        triggers = { "STAGE_TWO_FINISH", "ANY_MONSTER_DIE_1002", "GADGET_STATE_CHANGE_1003" },
     	rand_weight = 100
     }
 }
@@ -113,26 +112,12 @@ end
 
 -- 触发操作
 function action_EVENT_ANY_MONSTER_DIE_1001(context, evt)
-    -- 切换到第二阶段suite
-    ScriptLib.AddExtraGroupSuite(context, 220342001, 2)
-
-    -- 播放过场动画
-	ScriptLib.PlayCutScene(context, 213, 0)
-
-	ScriptLib.DelSceneTag(context, 20342, 1958)
+    -- Publish the Erosion arena before its monster appears on the host.
+    ScriptLib.DelSceneTag(context, 20342, 1958)
     ScriptLib.AddSceneTag(context, 20342, 1959)
-
-    -- 延迟1秒移除装置1014
-    ScriptLib.CreateGroupTimerEvent(context, 220342001, "remove", 1)
-
-	return 0
-end
-
--- 触发操作
-function action_REMOVE_GADGET_1014(context, evt)
-    ScriptLib.RemoveEntityByConfigId(context, 220342001, EntityType.GADGET, 1014)
-
-    return 0
+    -- The client can finish or skip the movie without notifying this group.
+    ScriptLib.PlayCutScene(context, 213, 0)
+    return ScriptLib.AddExtraGroupSuite(context, 220342001, 2)
 end
 
 
@@ -175,4 +160,12 @@ function action_EVENT_GADGET_STATE_CHANGE_1003(context, evt)
 	end
 
 	return 0
+end
+
+function finish_dr_data_stage(context, evt)
+    if (evt.source_name == "DrDataStage01" and evt.param1 == 1001)
+        or (evt.source_name == "DrDataStage02" and evt.param1 == 1002) then
+        return ScriptLib.KillEntityByConfigId(context, { config_id = evt.param1 })
+    end
+    return 0
 end

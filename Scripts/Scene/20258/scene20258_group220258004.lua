@@ -71,7 +71,7 @@ gadgets = {
 	{ config_id = 4037, gadget_id = 42912101, pos = { x = -1488.667, y = 58.731, z = 95.207 }, rot = { x = 17.150, y = 190.950, z = 0.000 }, level = 1 },
 	{ config_id = 4038, gadget_id = 42912103, pos = { x = -1485.927, y = 55.484, z = 62.962 }, rot = { x = 0.036, y = 7.512, z = 0.215 }, level = 1 },
 	{ config_id = 4061, gadget_id = 70360001, pos = { x = -1485.917, y = 55.467, z = 63.002 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1 },
-	{ config_id = 4060, gadget_id = 70210106, pos = { x = -1485.917, y = 55.467, z = 63.002 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1, drop_tag = "魔女", persistent = true, boss_chest = { monster_config_id = 1002, resin=60, life_time = 1800, take_num = 1} },
+	{ config_id = 4060, gadget_id = 70210106, pos = { x = -1485.917, y = 55.467, z = 63.002 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1, drop_tag = "魔女", persistent = true, boss_chest = { monster_config_id = 4063, resin=60, life_time = 1800, take_num = 1} },
 }
 
 -- 区域
@@ -81,7 +81,7 @@ regions = {
 -- 触发器
 triggers = {
 	{ config_id = 1001001, name = "ANY_MONSTER_DIE_1001", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_ANY_MONSTER_DIE_1001", action = "action_ANY_MONSTER_DIE_1001" },
-	{ config_id = 1001002, name = "ANY_MONSTER_DIE_1002", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_ANY_MONSTER_DIE_1002", action = "action_ANY_MONSTER_DIE_1002" },
+	{ config_id = 1001002, name = "ANY_MONSTER_DIE_1002", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_ANY_MONSTER_DIE_1002", action = "action_ANY_MONSTER_DIE_1002", trigger_count = 0 },
 	{ config_id = 1001003, name = "REMOVE_GADGET_1003", event = EventType.EVENT_TIMER_EVENT, source = "remove", condition = "", action = "action_REMOVE_GADGET_1003" },
 	{ config_id = 1001004, name = "SPECIFIC_MONSTER_HP_CHANGE_1004", event = EventType.EVENT_SPECIFIC_MONSTER_HP_CHANGE, source = "4002", condition = "condition_EVENT_SPECIFIC_MONSTER_HP_CHANGE_1004", action = "action_EVENT_SPECIFIC_MONSTER_HP_CHANGE_1004" },
 	{ config_id = 1001005, name = "GADGET_STATE_CHANGE_1005", event = EventType.EVENT_GADGET_STATE_CHANGE, source = "", condition = "condition_GADGET_STATE_CHANGE_1005", action = "action_GADGET_STATE_CHANGE_1005" }
@@ -207,7 +207,7 @@ end
 -- 触发条件
 function condition_ANY_MONSTER_DIE_1002(context, evt)
 	--判断死亡怪物的config_id是否为 4035
-    if evt.param1 ~= 4035 then
+    if evt.param1 ~= 4035 and evt.param1 ~= 4036 and evt.param1 ~= 4063 then
         return false
     end
 
@@ -216,6 +216,13 @@ end
 
 -- 触发操作
 function action_ANY_MONSTER_DIE_1002(context, evt)
+    if evt.param1 ~= 4063 then
+        local other = evt.param1 == 4035 and 4036 or 4035
+        if not ScriptLib.CheckIsInGroup(context, 220258004, other) then
+            return ScriptLib.KillEntityByConfigId(context, { config_id = 4063 })
+        end
+        return 0
+    end
 	-- 将configid为 4061 的物件更改为状态 GadgetState.Action01
 	if 0 ~= ScriptLib.SetGadgetStateByConfigId(context, 4061, GadgetState.Action01) then
 		ScriptLib.PrintContextLog(context, "@@ LUA_WARNING : set_gadget_state_by_configId")

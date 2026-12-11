@@ -8,7 +8,7 @@ function SLC_SetTransfromState( context)
 
 	ScriptLib.PrintContextLog(context, "@@ LUA_WARNING : 设置雷军二阶段SGV")
 
-	ScriptLib.SetEntityServerGlobalValueByEntityId(context, context.target_entity_id, "SGV_MONSTER_SHOUGUN_MITAKENARUKAMI_TRANSFORM", 1)
+	ScriptLib.SetEntityServerGlobalValueByConfigId(context, 1001, "SGV_MONSTER_SHOUGUN_MITAKENARUKAMI_TRANSFORM", 1)
 
 	return 0
 end
@@ -40,6 +40,7 @@ regions = {
 
 -- 触发器
 triggers = {
+    { config_id = 1001006, name = "SHOGUN_BATTLE", event = EventType.EVENT_MONSTER_BATTLE, source = "", condition = "", action = "SLC_SetTransfromState" },
 	{ config_id = 1001002, name = "ANY_MONSTER_DIE_1002", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_EVENT_ANY_MONSTER_DIE_1002", action = "action_EVENT_ANY_MONSTER_DIE_1002" },
 	{ config_id = 1001003, name = "GADGET_STATE_CHANGE_1003", event = EventType.EVENT_GADGET_STATE_CHANGE, source = "", condition = "condition_EVENT_GADGET_STATE_CHANGE_1003", action = "action_EVENT_GADGET_STATE_CHANGE_1003" }
 }
@@ -74,7 +75,7 @@ suites = {
 		monsters = { 1001 },
 		gadgets = { 1004 },
 		regions = { },
-		triggers = { "ANY_MONSTER_DIE_1002", "GADGET_STATE_CHANGE_1003" },
+		triggers = { "SHOGUN_BATTLE", "ANY_MONSTER_DIE_1002", "GADGET_STATE_CHANGE_1003" },
 		rand_weight = 100
 	}
 }
