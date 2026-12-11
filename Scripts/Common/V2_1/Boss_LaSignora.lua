@@ -72,7 +72,7 @@ function action_TIME_AXIS_MovieEventSolo(context)
     local uidList=ScriptLib.GetSceneUidList(context)
     ScriptLib.CreateMonster(context, { config_id = 1004, delay_time = 0.5 })
     for k,v in pairs(gadgets) do
-        if IsGadgetScreen(v.config_id) then
+        if IsGadgetScreen(v.gadget_id) then
             ScriptLib.PrintContextLog(context, "## TD LaSignora ：Config_id == " .. v.config_id)
             ScriptLib.RemoveEntityByConfigId(context, defs.groupID, EntityType.GADGET, v.config_id )
         end
@@ -86,7 +86,7 @@ function action_TIME_AXIS_MovieEvent(context)
     ScriptLib.CreateMonster(context, { config_id = 1004, delay_time = 0 })
     -- 移除Gadget
     for k,v in pairs(gadgets) do
-        if IsGadgetScreen(v.config_id) then
+        if IsGadgetScreen(v.gadget_id) then
             ScriptLib.PrintContextLog(context, "## TD LaSignora ：Config_id == " .. v.config_id)
             ScriptLib.RemoveEntityByConfigId(context, defs.groupID, EntityType.GADGET, v.config_id )
         end
@@ -104,8 +104,7 @@ function action_ANY_MONSTER_DIE_ThirdBoss(context,evt)
 end
 --------私有函数----------
 -- 是否为屏风Gadget
-function IsGadgetScreen(config_id)
-    local gadgetId = gadgets[config_id].gadget_id
+function IsGadgetScreen(gadgetId)
     for i = 1, #screenGadgetID, 1 do
         if(screenGadgetID[i] == gadgetId) then
             return true
