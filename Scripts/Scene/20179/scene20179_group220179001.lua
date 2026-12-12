@@ -60,7 +60,7 @@ suites = {
 }
 
 -- StageChange_12_Cam and Protect_Gel are activated before the Heart can be attacked.
-local PREPARE_CAMERA, FRAME_ORB, LANDING = 6, 7, 8
+local PREPARE_CAMERA, FRAME_ORB, LANDING, REVEAL_HEART = 6, 7, 8, 9
 local FIRST_DEADLIER_SECONDS = 60
 local waves = {
     { 1041, 1042, 1043 },
@@ -164,13 +164,19 @@ function SLC_NotifyStage2(context)
     return 0
 end
 
-local function begin_defense(context)
-    ScriptLib.SetGroupVariableValue(context, "defending", 1)
+local function reveal_heart(context)
+    ScriptLib.SetGroupVariableValue(context, "defending", REVEAL_HEART)
     ScriptLib.SetGroupVariableValue(context, "progress", 540)
     ScriptLib.SetGroupVariableValue(context, "defense_seconds", 0)
     ScriptLib.SetEntityServerGlobalValueByConfigId(context, 1001, "Eff_On", 1)
     ScriptLib.SetEntityServerGlobalValueByConfigId(context, 1001, "SGV_Show_Bar", 1)
     publish_progress(context, 540)
+    -- Leave the landing shot clear as the camera returns to the player.
+    return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 1.9)
+end
+
+local function begin_defense(context)
+    ScriptLib.SetGroupVariableValue(context, "defending", 1)
     spawn_wave(context)
     return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 2)
 end
@@ -188,15 +194,18 @@ function tick_heart(context, evt)
     if stage == PREPARE_CAMERA then
         ScriptLib.SetGroupVariableValue(context, "defending", FRAME_ORB)
         ScriptLib.SetGadgetStateByConfigId(context, 1027, GadgetState.GearStart)
-        return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 0.6)
+        return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 0.2)
     end
     if stage == FRAME_ORB then
         ScriptLib.SetGroupVariableValue(context, "defending", LANDING)
+        -- The upper vine, falling orb and ground receiver share one animation cue.
+        ScriptLib.SetGadgetStateByConfigId(context, 1025, GadgetState.GearStart)
         ScriptLib.SetGadgetStateByConfigId(context, 1026, GadgetState.GearStart)
         ScriptLib.SetGadgetStateByConfigId(context, 1001, GadgetState.GearStart)
-        return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 5.5)
+        return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 5)
     end
-    if stage == LANDING then return begin_defense(context) end
+    if stage == LANDING then return reveal_heart(context) end
+    if stage == REVEAL_HEART then return begin_defense(context) end
     if stage == 2 then return enter_final_arena(context, evt) end
     if stage == 3 then
         if ScriptLib.IsApepFinalArenaLoaded(context)
