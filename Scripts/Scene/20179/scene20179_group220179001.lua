@@ -59,6 +59,9 @@ suites = {
 	}
 }
 
+-- StageChange_12_Cam and Protect_Gel are activated before the Heart can be attacked.
+local LANDING = 6
+local FIRST_DEADLIER_SECONDS = 90
 local waves = {
     { 1041, 1042, 1043 },
     { 1041, 1042, 1044, 1045 },
@@ -84,9 +87,12 @@ local function spawn_wave(context)
                   z = center[2] + (sideways and 0 or offset) },
                 { x = 0, y = center[3], z = 0 })
     end
-    for slot, id in ipairs(ids) do spawn(id, slot) end
-    if ScriptLib.GetGroupVariableValue(context, "defense_seconds") >= 90 then
-        spawn(1049, #ids + 1)
+    for slot, id in ipairs(ids) do
+        if spawn(id, slot) == 0 and id <= 1044 then
+            -- Karna chooses a different skill set for melee (1) and ranged (2).
+            ScriptLib.SetEntityServerGlobalValueByConfigId(context, id,
+                "SGV_Apep_Underling_AttackMode", slot <= 2 and 1 or 2)
+        end
     end
     return 0
 end
@@ -158,8 +164,28 @@ function SLC_NotifyStage2(context)
     return 0
 end
 
+local function begin_defense(context)
+    ScriptLib.SetGroupVariableValue(context, "defending", 1)
+    ScriptLib.SetGroupVariableValue(context, "progress", 540)
+    ScriptLib.SetGroupVariableValue(context, "defense_seconds", 0)
+    ScriptLib.SetEntityServerGlobalValueByConfigId(context, 1001, "Eff_On", 1)
+    ScriptLib.SetEntityServerGlobalValueByConfigId(context, 1001, "SGV_Show_Bar", 1)
+    publish_progress(context, 540)
+    spawn_wave(context)
+    return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 2)
+end
+
+local function deadlier_arrival(context)
+    -- Independent of wave completion: a surviving wave must not block the warning.
+    -- Shiva's ExplodeTrigger also references this banner on arrival.
+    ScriptLib.ShowReminder(context, 201790203)
+    return ScriptLib.CreateMonsterByConfigIdByPos(context, 1049,
+        { x = 100, y = 10.271, z = 83 }, { x = 0, y = 0, z = 0 })
+end
+
 function tick_heart(context, evt)
     local stage = ScriptLib.GetGroupVariableValue(context, "defending")
+    if stage == LANDING then return begin_defense(context) end
     if stage == 2 then return enter_final_arena(context, evt) end
     if stage == 3 then
         if ScriptLib.IsApepFinalArenaLoaded(context)
@@ -172,6 +198,7 @@ function tick_heart(context, evt)
     if stage ~= 1 then return 0 end
     local seconds = ScriptLib.GetGroupVariableValue(context, "defense_seconds") + 2
     ScriptLib.SetGroupVariableValue(context, "defense_seconds", seconds)
+    if seconds == FIRST_DEADLIER_SECONDS then deadlier_arrival(context) end
     local has_organisms = false
     for id = 1041, 1049 do
         if ScriptLib.CheckIsInGroup(context, base_info.group_id, id) then
@@ -193,14 +220,17 @@ function action_EVENT_ANY_MONSTER_DIE_1028(context, evt)
         return update_progress(context, evt.param1 <= 1044 and 35 or 220)
     end
     if ScriptLib.GetGroupVariableValue(context, "defending") ~= 0 then return 0 end
+    -- The camera already exists in the opening suite. Start it before creating the
+    -- Heart, and wait for TurnToLand / LandEffect_Latency before the first wave.
+    ScriptLib.SetGroupVariableValue(context, "defending", LANDING)
+    ScriptLib.SetGadgetStateByConfigId(context, 1027, GadgetState.GearStart)
     if ScriptLib.CreateGadget(context, { config_id = 1001 }) ~= 0
-            or ScriptLib.CreateGadget(context, { config_id = 1026 }) ~= 0 then return -1 end
-    ScriptLib.SetGroupVariableValue(context, "defending", 1)
-    ScriptLib.SetGroupVariableValue(context, "progress", 540)
+            or ScriptLib.CreateGadget(context, { config_id = 1026 }) ~= 0 then
+        stop_defense(context, 4)
+        remove_defense_gadgets(context)
+        return ScriptLib.CauseDungeonFail(context)
+    end
+    ScriptLib.SetGadgetStateByConfigId(context, 1026, GadgetState.GearStart)
     ScriptLib.SetGadgetStateByConfigId(context, 1001, GadgetState.GearStart)
-    ScriptLib.SetEntityServerGlobalValueByConfigId(context, 1001, "Eff_On", 1)
-    ScriptLib.SetEntityServerGlobalValueByConfigId(context, 1001, "SGV_Show_Bar", 1)
-    publish_progress(context, 540)
-    spawn_wave(context)
-    return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 2)
+    return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 5.5)
 end
