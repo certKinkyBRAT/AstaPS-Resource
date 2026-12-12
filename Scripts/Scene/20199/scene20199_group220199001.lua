@@ -75,7 +75,7 @@ init_config = {
 
 suites = {
 	{
-		monsters = { 1001, 1011, 1012 },
+		monsters = { 1001 },
 		gadgets = { 1030, 1004, 1027, 1020 },
 		regions = { },
 		triggers = { "ANY_MONSTER_DIE_1001", "GADGET_STATE_CHANGE_1002" },
@@ -90,14 +90,22 @@ suites = {
 --================================================================
 
 function condition_EVENT_ANY_MONSTER_DIE_1001(context, evt)
-	if evt.param1 ~= 1001 then
+	if evt.param1 ~= 1001 and evt.param1 ~= 1012 then
 		return false
 	end
 	return true
 end
 
 function action_EVENT_ANY_MONSTER_DIE_1001(context, evt)
-	if 0 ~= ScriptLib.SetGadgetStateByConfigId(context, 1027, GadgetState.Action01) then
+	if evt.param1 == 1012 then
+        if not ScriptLib.DefeatNarwhalShadow(context) then return 0 end
+        ScriptLib.RemoveEntityByConfigId(context, 220199001, EntityType.MONSTER, 1011)
+        return ScriptLib.MovePlayerToPos(context, {
+            uid_list = ScriptLib.GetSceneUidList(context),
+            pos = { x = 0, y = 0.1, z = 15 }, rot = { x = 0, y = 180, z = 0 }, radius = 2
+        })
+    end
+    if 0 ~= ScriptLib.SetGadgetStateByConfigId(context, 1027, GadgetState.Action01) then
 		return -1
 	end
 	return 0
@@ -115,4 +123,25 @@ function action_EVENT_GADGET_STATE_CHANGE_1002(context, evt)
 		return -1
 	end
 	return 0
+end
+
+function SLC_Whale_Eat_Player(context)
+    if not ScriptLib.BeginNarwhalDevour(context) then return 0 end
+    ScriptLib.CreateMonster(context, { config_id = 1012 })
+    if not ScriptLib.PrepareNarwhalShadow(context) then
+        ScriptLib.CancelNarwhalDevour(context)
+        return -1
+    end
+    ScriptLib.CreateMonster(context, { config_id = 1011 })
+    ScriptLib.SetEntityServerGlobalValueByConfigId(context, 1001, "SGV_DevourBreak", 0)
+    local result = ScriptLib.MovePlayerToPos(context, {
+        uid_list = ScriptLib.GetSceneUidList(context),
+        pos = { x = 4604, y = 0, z = -188 }, rot = { x = 0, y = 180, z = 0 }, radius = 2
+    })
+    if result ~= 0 then
+        ScriptLib.CancelNarwhalDevour(context)
+        ScriptLib.RemoveEntityByConfigId(context, 220199001, EntityType.MONSTER, 1011)
+        ScriptLib.RemoveEntityByConfigId(context, 220199001, EntityType.MONSTER, 1012)
+    end
+    return result
 end
