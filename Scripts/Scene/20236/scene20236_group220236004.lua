@@ -15,7 +15,7 @@ local defs = {
 
 -- 怪物
 monsters = {
-	{ config_id = 4001, monster_id = 29110101, pos = { x = -3123.171, y = 1.805, z = 531.663 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1, title_id = 201, special_name_id = 2020101 },
+	{ config_id = 4001, monster_id = 29110101, pose_id = 1, pos = { x = -3123.171, y = 1.805, z = 531.663 }, rot = { x = 0.000, y = 141.600, z = 0.000 }, level = 1, title_id = 201, special_name_id = 2020101 },
 }
 
 -- NPC
@@ -122,4 +122,11 @@ end
 function action_EVENT_GADGET_STATE_CHANGE_4012(context, evt)
     ScriptLib.CreateGadget(context, { config_id = 4017 })
     return 0
+end
+
+-- The FireCut ability supplies a slice index. The platform config binds its three
+-- break animations and air walls to gadget states 201, 202 and 203.
+function SLC_BOSS_SlicePlatform(context, slice)
+    if slice ~= 1 and slice ~= 2 and slice ~= 3 then return -1 end
+    return ScriptLib.SetGadgetStateByConfigId(context, 4003, 200 + slice)
 end
