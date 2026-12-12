@@ -60,8 +60,8 @@ suites = {
 }
 
 -- StageChange_12_Cam and Protect_Gel are activated before the Heart can be attacked.
-local LANDING = 6
-local FIRST_DEADLIER_SECONDS = 90
+local PREPARE_CAMERA, FRAME_ORB, LANDING = 6, 7, 8
+local FIRST_DEADLIER_SECONDS = 60
 local waves = {
     { 1041, 1042, 1043 },
     { 1041, 1042, 1044, 1045 },
@@ -185,6 +185,17 @@ end
 
 function tick_heart(context, evt)
     local stage = ScriptLib.GetGroupVariableValue(context, "defending")
+    if stage == PREPARE_CAMERA then
+        ScriptLib.SetGroupVariableValue(context, "defending", FRAME_ORB)
+        ScriptLib.SetGadgetStateByConfigId(context, 1027, GadgetState.GearStart)
+        return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 0.6)
+    end
+    if stage == FRAME_ORB then
+        ScriptLib.SetGroupVariableValue(context, "defending", LANDING)
+        ScriptLib.SetGadgetStateByConfigId(context, 1026, GadgetState.GearStart)
+        ScriptLib.SetGadgetStateByConfigId(context, 1001, GadgetState.GearStart)
+        return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 5.5)
+    end
     if stage == LANDING then return begin_defense(context) end
     if stage == 2 then return enter_final_arena(context, evt) end
     if stage == 3 then
@@ -220,17 +231,14 @@ function action_EVENT_ANY_MONSTER_DIE_1028(context, evt)
         return update_progress(context, evt.param1 <= 1044 and 35 or 220)
     end
     if ScriptLib.GetGroupVariableValue(context, "defending") ~= 0 then return 0 end
-    -- The camera already exists in the opening suite. Start it before creating the
-    -- Heart, and wait for TurnToLand / LandEffect_Latency before the first wave.
-    ScriptLib.SetGroupVariableValue(context, "defending", LANDING)
-    ScriptLib.SetGadgetStateByConfigId(context, 1027, GadgetState.GearStart)
+    -- Load the orb in Hang before the camera starts. Sending Drop with creation
+    -- skips the TurnToLand transition when the client builds the gadget late.
+    ScriptLib.SetGroupVariableValue(context, "defending", PREPARE_CAMERA)
     if ScriptLib.CreateGadget(context, { config_id = 1001 }) ~= 0
             or ScriptLib.CreateGadget(context, { config_id = 1026 }) ~= 0 then
         stop_defense(context, 4)
         remove_defense_gadgets(context)
         return ScriptLib.CauseDungeonFail(context)
     end
-    ScriptLib.SetGadgetStateByConfigId(context, 1026, GadgetState.GearStart)
-    ScriptLib.SetGadgetStateByConfigId(context, 1001, GadgetState.GearStart)
-    return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 5.5)
+    return ScriptLib.CreateGroupTimerEvent(context, base_info.group_id, "heart", 0.8)
 end
