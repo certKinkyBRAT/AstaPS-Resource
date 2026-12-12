@@ -7,7 +7,7 @@ monsters = {
     { config_id = 1042, monster_id = 29080201, pos = { x = 105, y = 10.271, z = 112 }, rot = { x = 0, y = 180, z = 0 }, level = 32 },
     { config_id = 1043, monster_id = 29080201, pos = { x = 109, y = 10.271, z = 93 }, rot = { x = 0, y = 270, z = 0 }, level = 32 },
     { config_id = 1044, monster_id = 29080201, pos = { x = 94, y = 10.271, z = 89 }, rot = { x = 0, y = 45, z = 0 }, level = 32 },
-    { config_id = 1045, monster_id = 29080301, pos = { x = 91, y = 10.271, z = 110 }, rot = { x = 0, y = 130, z = 0 }, level = 32 },
+    { config_id = 1045, monster_id = 29080301, pos = { x = 90, y = 10.271, z = 108 }, rot = { x = 0, y = 60, z = 0 }, level = 32 },
     { config_id = 1046, monster_id = 29080401, pos = { x = 108, y = 10.271, z = 108 }, rot = { x = 0, y = 225, z = 0 }, level = 32 },
     { config_id = 1047, monster_id = 29080501, pos = { x = 113, y = 10.271, z = 99 }, rot = { x = 0, y = 270, z = 0 }, level = 32 },
     { config_id = 1048, monster_id = 29080701, pos = { x = 100, y = 10.271, z = 112 }, rot = { x = 0, y = 180, z = 0 }, level = 32 },
@@ -80,6 +80,11 @@ local function spawn_wave(context)
     local sides = { {88, 100, 90}, {100, 112, 180}, {112, 100, 270}, {100, 88, 0} }
     local center = sides[(index - 1) % #sides + 1]
     local function spawn(id, slot)
+        -- Devour arms when Ashura finishes running to a Karna. Use its flank
+        -- position outside the 6 m swallow radius instead of the adjacent slot.
+        if id == 1045 then
+            return ScriptLib.CreateMonster(context, { config_id = id, delay_time = 0 })
+        end
         local offset = (slot - 1) * 2 - 3
         local sideways = center[1] == 100
         return ScriptLib.CreateMonsterByConfigIdByPos(context, id,
