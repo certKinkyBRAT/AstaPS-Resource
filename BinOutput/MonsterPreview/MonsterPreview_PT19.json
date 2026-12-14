@@ -3,140 +3,140 @@
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 51337,
-        "reviseLevel": 88
+        "reviseLevel": 105
       },
       {
         "monsterPreviewDescribeId": 51336,
-        "reviseLevel": 88
+        "reviseLevel": 105
       },
       {
         "monsterPreviewDescribeId": 40302,
-        "reviseLevel": 88
+        "reviseLevel": 105
       }
     ],
     "id": 1,
-    "monsterPreviewLevel": 88
+    "monsterPreviewLevel": 105
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 21401,
-        "reviseLevel": 88
+        "reviseLevel": 105
       }
     ],
     "id": 2,
-    "monsterPreviewLevel": 88
+    "monsterPreviewLevel": 105
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 51370,
-        "reviseLevel": 90
+        "reviseLevel": 108
       },
       {
         "monsterPreviewDescribeId": 63108,
-        "reviseLevel": 90
+        "reviseLevel": 108
       },
       {
         "monsterPreviewDescribeId": 51380,
-        "reviseLevel": 90
+        "reviseLevel": 108
       },
       {
         "monsterPreviewDescribeId": 63107,
-        "reviseLevel": 90
+        "reviseLevel": 108
       }
     ],
     "id": 3,
-    "monsterPreviewLevel": 90
+    "monsterPreviewLevel": 108
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 63004,
-        "reviseLevel": 90
+        "reviseLevel": 108
       }
     ],
     "id": 4,
-    "monsterPreviewLevel": 90
+    "monsterPreviewLevel": 108
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 901,
-        "reviseLevel": 92
+        "reviseLevel": 110
       }
     ],
     "id": 5,
-    "monsterPreviewLevel": 92
+    "monsterPreviewLevel": 110
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 21310,
-        "reviseLevel": 92
+        "reviseLevel": 110
       }
     ],
     "id": 6,
-    "monsterPreviewLevel": 92
+    "monsterPreviewLevel": 110
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 123,
-        "reviseLevel": 95
+        "reviseLevel": 112
       }
     ],
     "id": 7,
-    "monsterPreviewLevel": 95
+    "monsterPreviewLevel": 112
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 51346,
-        "reviseLevel": 95
+        "reviseLevel": 112
       }
     ],
     "id": 8,
-    "monsterPreviewLevel": 95
+    "monsterPreviewLevel": 112
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 810,
-        "reviseLevel": 98
+        "reviseLevel": 115
       }
     ],
     "id": 9,
-    "monsterPreviewLevel": 98
+    "monsterPreviewLevel": 115
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 51352,
-        "reviseLevel": 98
+        "reviseLevel": 115
       }
     ],
     "id": 10,
-    "monsterPreviewLevel": 98
+    "monsterPreviewLevel": 115
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 63021,
-        "reviseLevel": 100
+        "reviseLevel": 118
       }
     ],
     "id": 11,
-    "monsterPreviewLevel": 100
+    "monsterPreviewLevel": 118
   },
   {
     "monsterPreviewInfo": [
       {
         "monsterPreviewDescribeId": 40211,
-        "reviseLevel": 100
+        "reviseLevel": 118
       }
     ],
     "id": 12,
-    "monsterPreviewLevel": 100
+    "monsterPreviewLevel": 118
   }
 ]
