@@ -6227,5 +6227,51 @@
       }
     ],
     "PPCJFFGGOMB": 1
+  },
+  {
+    "scheduleId": 125,
+    "closeTime": "2026-12-16 03:59:59",
+    "entranceFloorId": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008
+    ],
+    "LHOGNLPBILP": [
+      {
+        "openTime": "2026-11-16 04:00:00",
+        "floorList": [
+          1134,
+          1135,
+          1142,
+          1143
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "rewardGroup": 15,
+    "scheduleRewards": [
+      {
+        "minStarCount": 40
+      },
+      {
+        "minStarCount": 60
+      },
+      {
+        "minStarCount": 80
+      },
+      {
+        "minStarCount": 100
+      },
+      {
+        "minStarCount": 120
+      }
+    ]
   }
 ]

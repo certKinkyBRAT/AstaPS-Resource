@@ -101659,5 +101659,227 @@
     "stateType": "DUNGEON_STATE_RELEASE",
     "passCond": 5,
     "displayNameTextMapHash": 250451018
+  },
+  {
+    "reviveMaxCount": 10,
+    "settleCountdownTime": 999,
+    "recommendTips": [
+      {}
+    ],
+    "id": 3689,
+    "sceneId": 33905,
+    "involveType": "INVOLVE_ONLY_SINGLE",
+    "EHLOPBNGBIM": 1077581239,
+    "passCond": 50,
+    "levelRevise": 89,
+    "recommendElementTypes": [
+      "Fire",
+      "Water",
+      "Electric",
+      "Ice"
+    ],
+    "cityID": 1,
+    "displayNameTextMapHash": 1384529122,
+    "limitLevel": 1,
+    "type": "DUNGEON_TOWER",
+    "settleShows": [
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE"
+    ],
+    "stateType": "DUNGEON_STATE_RELEASE",
+    "descTextMapHash": 3070070229,
+    "showLevel": 90,
+    "failSettleCountdownTime": 30,
+    "gearDescTextMapHash": 2531402865,
+    "quitSettleCountdownTime": 3,
+    "nameTextMapHash": 2537801824,
+    "PHGJMAKCFHE": 3436979537
+  },
+  {
+    "reviveMaxCount": 10,
+    "settleCountdownTime": 999,
+    "recommendTips": [
+      {}
+    ],
+    "id": 3690,
+    "sceneId": 33906,
+    "involveType": "INVOLVE_ONLY_SINGLE",
+    "EHLOPBNGBIM": 2167140711,
+    "passCond": 50,
+    "levelRevise": 89,
+    "recommendElementTypes": [
+      "Fire",
+      "Water",
+      "Electric",
+      "Ice"
+    ],
+    "cityID": 1,
+    "displayNameTextMapHash": 3679426994,
+    "limitLevel": 1,
+    "type": "DUNGEON_TOWER",
+    "settleShows": [
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE"
+    ],
+    "stateType": "DUNGEON_STATE_RELEASE",
+    "descTextMapHash": 3052782637,
+    "showLevel": 90,
+    "failSettleCountdownTime": 30,
+    "gearDescTextMapHash": 2133208505,
+    "quitSettleCountdownTime": 3,
+    "nameTextMapHash": 2926870008,
+    "PHGJMAKCFHE": 3526609353
+  },
+  {
+    "reviveMaxCount": 10,
+    "settleCountdownTime": 999,
+    "recommendTips": [
+      {}
+    ],
+    "id": 3691,
+    "sceneId": 33907,
+    "involveType": "INVOLVE_ONLY_SINGLE",
+    "EHLOPBNGBIM": 2940186807,
+    "passCond": 50,
+    "levelRevise": 89,
+    "recommendElementTypes": [
+      "Fire",
+      "Water",
+      "Electric",
+      "Ice"
+    ],
+    "cityID": 1,
+    "displayNameTextMapHash": 1405113362,
+    "limitLevel": 1,
+    "type": "DUNGEON_TOWER",
+    "settleShows": [
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE"
+    ],
+    "stateType": "DUNGEON_STATE_RELEASE",
+    "descTextMapHash": 322132149,
+    "showLevel": 90,
+    "failSettleCountdownTime": 30,
+    "gearDescTextMapHash": 1621493201,
+    "quitSettleCountdownTime": 3,
+    "nameTextMapHash": 3741416552,
+    "PHGJMAKCFHE": 2623035473
+  },
+  {
+    "reviveMaxCount": 10,
+    "settleCountdownTime": 999,
+    "recommendTips": [
+      {}
+    ],
+    "id": 3692,
+    "sceneId": 33908,
+    "involveType": "INVOLVE_ONLY_SINGLE",
+    "EHLOPBNGBIM": 140542231,
+    "passCond": 50,
+    "levelRevise": 89,
+    "recommendElementTypes": [
+      "Fire",
+      "Water",
+      "Electric",
+      "Ice"
+    ],
+    "cityID": 1,
+    "displayNameTextMapHash": 3140478162,
+    "limitLevel": 1,
+    "type": "DUNGEON_TOWER",
+    "settleShows": [
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE"
+    ],
+    "stateType": "DUNGEON_STATE_RELEASE",
+    "descTextMapHash": 3875051677,
+    "showLevel": 90,
+    "failSettleCountdownTime": 30,
+    "gearDescTextMapHash": 1261956185,
+    "quitSettleCountdownTime": 3,
+    "nameTextMapHash": 2666756112,
+    "PHGJMAKCFHE": 2391854113
+  },
+  {
+    "reviveMaxCount": 10,
+    "settleCountdownTime": 999,
+    "recommendTips": [
+      {}
+    ],
+    "id": 3693,
+    "sceneId": 33909,
+    "involveType": "INVOLVE_ONLY_SINGLE",
+    "EHLOPBNGBIM": 3517024455,
+    "passCond": 50,
+    "levelRevise": 89,
+    "recommendElementTypes": [
+      "Fire",
+      "Water",
+      "Electric",
+      "Ice"
+    ],
+    "cityID": 1,
+    "displayNameTextMapHash": 2156350914,
+    "limitLevel": 1,
+    "type": "DUNGEON_TOWER",
+    "settleShows": [
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE"
+    ],
+    "stateType": "DUNGEON_STATE_RELEASE",
+    "descTextMapHash": 2844293549,
+    "showLevel": 90,
+    "failSettleCountdownTime": 30,
+    "gearDescTextMapHash": 4152497457,
+    "quitSettleCountdownTime": 3,
+    "nameTextMapHash": 2172342736,
+    "PHGJMAKCFHE": 497137137
+  },
+  {
+    "reviveMaxCount": 10,
+    "settleCountdownTime": 999,
+    "recommendTips": [
+      {}
+    ],
+    "id": 3694,
+    "sceneId": 33910,
+    "involveType": "INVOLVE_ONLY_SINGLE",
+    "EHLOPBNGBIM": 866056655,
+    "passCond": 50,
+    "levelRevise": 89,
+    "recommendElementTypes": [
+      "Fire",
+      "Water",
+      "Electric",
+      "Ice"
+    ],
+    "cityID": 1,
+    "displayNameTextMapHash": 3392010738,
+    "limitLevel": 1,
+    "type": "DUNGEON_TOWER",
+    "settleShows": [
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE",
+      "SETTLE_SHOW_NONE"
+    ],
+    "stateType": "DUNGEON_STATE_RELEASE",
+    "descTextMapHash": 1120464133,
+    "showLevel": 90,
+    "failSettleCountdownTime": 30,
+    "gearDescTextMapHash": 1115122873,
+    "quitSettleCountdownTime": 3,
+    "nameTextMapHash": 2057530800,
+    "PHGJMAKCFHE": 3049999809
   }
 ]
