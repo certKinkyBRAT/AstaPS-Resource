@@ -187,6 +187,43 @@
     "resinCost": 40
   },
   {
+    "cityId": 1,
+    "descTextMapHash": 3132649255,
+    "groupIdList": [
+      133719047,
+      133719045,
+      133722243,
+      133723299,
+      133723300,
+      133723301,
+      133719951,
+      133722952,
+      133722953,
+      133723954,
+      133724955,
+      133724956,
+      133724957,
+      133724958
+    ],
+    "icon": "UI_MonsterIcon_Crystalian_01",
+    "id": 105,
+    "lockDescTextMapHash": 2279875374,
+    "mapMarkCreateCondition": {},
+    "mapMarkCreateType": "NerverCreate",
+    "monsterCategory": "Elite",
+    "monsterIdList": [
+      20090101
+    ],
+    "nameTextMapHash": 3279229484,
+    "rewardPreviewId": 15548,
+    "wqAcceptHintTextMapHash": 73789297,
+    "GNNIFNDDFIB": 2190,
+    "BKANINFCLJD": [
+      133722152,
+      133722089
+    ]
+  },
+  {
     "rewardPreviewId": 15504,
     "id": 11,
     "groupIdList": [
