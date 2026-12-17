@@ -23529,6 +23529,9 @@
     "dungeonId": 3596
   },
   {
+    "towerMonsterPreviewId1": 1,
+    "levelGroupId": 142,
+    "firstPassRewardId": 621031,
     "conds": [
       {
         "towerCondType": "TOWER_COND_LEFT_HP_GREATER_THAN",
@@ -23570,124 +23573,73 @@
         ]
       }
     ],
-    "levelGroupId": 142,
-    "towerMonsterPreview": "PT19",
-    "levelId": 424,
     "towerMonsterPreviewId2": 2,
-    "firstPassRewardId": 621031,
-    "levelIndex": 1,
+    "monsterLevel": 104,
     "towerBuffConfigStrList": [
       "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
       "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
       "7:100,22:100,31:100"
     ],
-    "monsterLevel": 104,
-    "towerMonsterPreviewId1": 1,
-    "dungeonId": 3689
+    "levelId": 424,
+    "towerMonsterPreview": "PT19",
+    "dungeonId": 3689,
+    "levelIndex": 1
   },
   {
-    "conds": [
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          60
-        ],
-        "argumentListUpper": [
-          1,
-          60
-        ]
-      },
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          180
-        ],
-        "argumentListUpper": [
-          1,
-          180
-        ]
-      },
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          300
-        ],
-        "argumentListUpper": [
-          1,
-          300
-        ]
-      }
-    ],
-    "levelGroupId": 142,
-    "towerMonsterPreview": "PT19",
-    "levelId": 425,
-    "towerMonsterPreviewId2": 4,
-    "firstPassRewardId": 621032,
-    "levelIndex": 2,
-    "towerBuffConfigStrList": [
-      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
-      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
-      "7:100,22:100,34:100"
-    ],
-    "monsterLevel": 107,
     "towerMonsterPreviewId1": 3,
-    "dungeonId": 3690
-  },
-  {
-    "conds": [
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          180
-        ],
-        "argumentListUpper": [
-          1,
-          180
-        ]
-      },
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          300
-        ],
-        "argumentListUpper": [
-          1,
-          300
-        ]
-      },
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          420
-        ],
-        "argumentListUpper": [
-          1,
-          420
-        ]
-      }
-    ],
     "levelGroupId": 142,
-    "towerMonsterPreview": "PT19",
-    "levelId": 426,
-    "towerMonsterPreviewId2": 6,
-    "firstPassRewardId": 621033,
-    "levelIndex": 3,
+    "firstPassRewardId": 621032,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          60
+        ],
+        "argumentListUpper": [
+          1,
+          60
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          180
+        ],
+        "argumentListUpper": [
+          1,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          300
+        ],
+        "argumentListUpper": [
+          1,
+          300
+        ]
+      }
+    ],
+    "towerMonsterPreviewId2": 4,
+    "monsterLevel": 107,
     "towerBuffConfigStrList": [
       "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
       "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
-      "19:100"
+      "7:100,22:100,34:100"
     ],
-    "monsterLevel": 109,
+    "levelId": 425,
+    "towerMonsterPreview": "PT19",
+    "dungeonId": 3690,
+    "levelIndex": 2
+  },
+  {
     "towerMonsterPreviewId1": 5,
-    "dungeonId": 3691
-  },
-  {
+    "levelGroupId": 142,
+    "firstPassRewardId": 621033,
     "conds": [
       {
         "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
@@ -23723,121 +23675,793 @@
         ]
       }
     ],
-    "levelGroupId": 143,
-    "towerMonsterPreview": "PT19",
-    "levelId": 427,
-    "towerMonsterPreviewId2": 8,
-    "firstPassRewardId": 621034,
-    "levelIndex": 1,
-    "towerBuffConfigStrList": [
-      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
-      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
-      "7:100,22:100,34:100"
-    ],
-    "monsterLevel": 111,
-    "towerMonsterPreviewId1": 7,
-    "dungeonId": 3692
-  },
-  {
-    "conds": [
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          180
-        ],
-        "argumentListUpper": [
-          1,
-          180
-        ]
-      },
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          300
-        ],
-        "argumentListUpper": [
-          1,
-          300
-        ]
-      },
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          420
-        ],
-        "argumentListUpper": [
-          1,
-          420
-        ]
-      }
-    ],
-    "levelGroupId": 143,
-    "towerMonsterPreview": "PT19",
-    "levelId": 428,
-    "towerMonsterPreviewId2": 10,
-    "firstPassRewardId": 621035,
-    "levelIndex": 2,
-    "towerBuffConfigStrList": [
-      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
-      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
-      "7:100,22:100,34:100"
-    ],
-    "monsterLevel": 114,
-    "towerMonsterPreviewId1": 9,
-    "dungeonId": 3693
-  },
-  {
-    "conds": [
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          180
-        ],
-        "argumentListUpper": [
-          1,
-          180
-        ]
-      },
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          300
-        ],
-        "argumentListUpper": [
-          1,
-          300
-        ]
-      },
-      {
-        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
-        "argumentList": [
-          2,
-          420
-        ],
-        "argumentListUpper": [
-          1,
-          420
-        ]
-      }
-    ],
-    "levelGroupId": 143,
-    "towerMonsterPreview": "PT19",
-    "levelId": 429,
-    "towerMonsterPreviewId2": 12,
-    "firstPassRewardId": 621036,
-    "levelIndex": 3,
+    "towerMonsterPreviewId2": 6,
+    "monsterLevel": 109,
     "towerBuffConfigStrList": [
       "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
       "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
       "19:100"
     ],
-    "monsterLevel": 117,
+    "levelId": 426,
+    "towerMonsterPreview": "PT19",
+    "dungeonId": 3691,
+    "levelIndex": 3
+  },
+  {
+    "towerMonsterPreviewId1": 7,
+    "levelGroupId": 143,
+    "firstPassRewardId": 621034,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          180
+        ],
+        "argumentListUpper": [
+          1,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          300
+        ],
+        "argumentListUpper": [
+          1,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          420
+        ],
+        "argumentListUpper": [
+          1,
+          420
+        ]
+      }
+    ],
+    "towerMonsterPreviewId2": 8,
+    "monsterLevel": 111,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,34:100"
+    ],
+    "levelId": 427,
+    "towerMonsterPreview": "PT19",
+    "dungeonId": 3692,
+    "levelIndex": 1
+  },
+  {
+    "towerMonsterPreviewId1": 9,
+    "levelGroupId": 143,
+    "firstPassRewardId": 621035,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          180
+        ],
+        "argumentListUpper": [
+          1,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          300
+        ],
+        "argumentListUpper": [
+          1,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          420
+        ],
+        "argumentListUpper": [
+          1,
+          420
+        ]
+      }
+    ],
+    "towerMonsterPreviewId2": 10,
+    "monsterLevel": 114,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,34:100"
+    ],
+    "levelId": 428,
+    "towerMonsterPreview": "PT19",
+    "dungeonId": 3693,
+    "levelIndex": 2
+  },
+  {
     "towerMonsterPreviewId1": 11,
-    "dungeonId": 3694
+    "levelGroupId": 143,
+    "firstPassRewardId": 621036,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          180
+        ],
+        "argumentListUpper": [
+          1,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          300
+        ],
+        "argumentListUpper": [
+          1,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentList": [
+          2,
+          420
+        ],
+        "argumentListUpper": [
+          1,
+          420
+        ]
+      }
+    ],
+    "towerMonsterPreviewId2": 12,
+    "monsterLevel": 117,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "19:100"
+    ],
+    "levelId": 429,
+    "towerMonsterPreview": "PT19",
+    "dungeonId": 3694,
+    "levelIndex": 3
+  },
+  {
+    "dungeonId": 3695,
+    "towerMonsterPreview": "PT20",
+    "levelIndex": 1,
+    "levelId": 430,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_LEFT_HP_GREATER_THAN",
+        "argumentListUpper": [
+          233911003,
+          3024,
+          20
+        ],
+        "argumentList": [
+          233911003,
+          3024,
+          20
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_LEFT_HP_GREATER_THAN",
+        "argumentListUpper": [
+          233911003,
+          3024,
+          40
+        ],
+        "argumentList": [
+          233911003,
+          3024,
+          40
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_LEFT_HP_GREATER_THAN",
+        "argumentListUpper": [
+          233911003,
+          3024,
+          60
+        ],
+        "argumentList": [
+          233911003,
+          3024,
+          60
+        ]
+      }
+    ],
+    "monsterLevel": 87,
+    "towerMonsterPreviewId1": 1,
+    "firstPassRewardId": 621031,
+    "levelGroupId": 144,
+    "towerMonsterPreviewId2": 2,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,31:100"
+    ]
+  },
+  {
+    "dungeonId": 3696,
+    "towerMonsterPreview": "PT20",
+    "levelIndex": 2,
+    "levelId": 431,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          60
+        ],
+        "argumentList": [
+          2,
+          60
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      }
+    ],
+    "monsterLevel": 89,
+    "towerMonsterPreviewId1": 3,
+    "firstPassRewardId": 621032,
+    "levelGroupId": 144,
+    "towerMonsterPreviewId2": 4,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,34:100"
+    ]
+  },
+  {
+    "dungeonId": 3697,
+    "towerMonsterPreview": "PT20",
+    "levelIndex": 3,
+    "levelId": 432,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          420
+        ],
+        "argumentList": [
+          2,
+          420
+        ]
+      }
+    ],
+    "monsterLevel": 91,
+    "towerMonsterPreviewId1": 5,
+    "firstPassRewardId": 621033,
+    "levelGroupId": 144,
+    "towerMonsterPreviewId2": 6,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "19:100"
+    ]
+  },
+  {
+    "dungeonId": 3698,
+    "towerMonsterPreview": "PT20",
+    "levelIndex": 1,
+    "levelId": 433,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          420
+        ],
+        "argumentList": [
+          2,
+          420
+        ]
+      }
+    ],
+    "monsterLevel": 94,
+    "towerMonsterPreviewId1": 7,
+    "firstPassRewardId": 621034,
+    "levelGroupId": 145,
+    "towerMonsterPreviewId2": 8,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,34:100"
+    ]
+  },
+  {
+    "dungeonId": 3699,
+    "towerMonsterPreview": "PT20",
+    "levelIndex": 2,
+    "levelId": 434,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          420
+        ],
+        "argumentList": [
+          2,
+          420
+        ]
+      }
+    ],
+    "monsterLevel": 97,
+    "towerMonsterPreviewId1": 9,
+    "firstPassRewardId": 621035,
+    "levelGroupId": 145,
+    "towerMonsterPreviewId2": 10,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,34:100"
+    ]
+  },
+  {
+    "dungeonId": 3700,
+    "towerMonsterPreview": "PT20",
+    "levelIndex": 3,
+    "levelId": 435,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          420
+        ],
+        "argumentList": [
+          2,
+          420
+        ]
+      }
+    ],
+    "monsterLevel": 99,
+    "towerMonsterPreviewId1": 11,
+    "firstPassRewardId": 621036,
+    "levelGroupId": 145,
+    "towerMonsterPreviewId2": 12,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "19:100"
+    ]
+  },
+  {
+    "dungeonId": 3701,
+    "towerMonsterPreview": "PT21",
+    "levelIndex": 1,
+    "levelId": 436,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_LEFT_HP_GREATER_THAN",
+        "argumentListUpper": [
+          233917003,
+          3024,
+          20
+        ],
+        "argumentList": [
+          233917003,
+          3024,
+          20
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_LEFT_HP_GREATER_THAN",
+        "argumentListUpper": [
+          233917003,
+          3024,
+          40
+        ],
+        "argumentList": [
+          233917003,
+          3024,
+          40
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_LEFT_HP_GREATER_THAN",
+        "argumentListUpper": [
+          233917003,
+          3024,
+          60
+        ],
+        "argumentList": [
+          233917003,
+          3024,
+          60
+        ]
+      }
+    ],
+    "monsterLevel": 87,
+    "towerMonsterPreviewId1": 1,
+    "firstPassRewardId": 621031,
+    "levelGroupId": 146,
+    "towerMonsterPreviewId2": 2,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,31:100"
+    ]
+  },
+  {
+    "dungeonId": 3702,
+    "towerMonsterPreview": "PT21",
+    "levelIndex": 2,
+    "levelId": 437,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          60
+        ],
+        "argumentList": [
+          2,
+          60
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      }
+    ],
+    "monsterLevel": 89,
+    "towerMonsterPreviewId1": 3,
+    "firstPassRewardId": 621032,
+    "levelGroupId": 146,
+    "towerMonsterPreviewId2": 4,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,34:100"
+    ]
+  },
+  {
+    "dungeonId": 3703,
+    "towerMonsterPreview": "PT21",
+    "levelIndex": 3,
+    "levelId": 438,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          420
+        ],
+        "argumentList": [
+          2,
+          420
+        ]
+      }
+    ],
+    "monsterLevel": 91,
+    "towerMonsterPreviewId1": 5,
+    "firstPassRewardId": 621033,
+    "levelGroupId": 146,
+    "towerMonsterPreviewId2": 6,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "19:100"
+    ]
+  },
+  {
+    "dungeonId": 3704,
+    "towerMonsterPreview": "PT21",
+    "levelIndex": 1,
+    "levelId": 439,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          420
+        ],
+        "argumentList": [
+          2,
+          420
+        ]
+      }
+    ],
+    "monsterLevel": 94,
+    "towerMonsterPreviewId1": 7,
+    "firstPassRewardId": 621034,
+    "levelGroupId": 147,
+    "towerMonsterPreviewId2": 8,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,34:100"
+    ]
+  },
+  {
+    "dungeonId": 3705,
+    "towerMonsterPreview": "PT21",
+    "levelIndex": 2,
+    "levelId": 440,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          420
+        ],
+        "argumentList": [
+          2,
+          420
+        ]
+      }
+    ],
+    "monsterLevel": 97,
+    "towerMonsterPreviewId1": 9,
+    "firstPassRewardId": 621035,
+    "levelGroupId": 147,
+    "towerMonsterPreviewId2": 10,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "7:100,22:100,34:100"
+    ]
+  },
+  {
+    "dungeonId": 3706,
+    "towerMonsterPreview": "PT21",
+    "levelIndex": 3,
+    "levelId": 441,
+    "conds": [
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          180
+        ],
+        "argumentList": [
+          2,
+          180
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          300
+        ],
+        "argumentList": [
+          2,
+          300
+        ]
+      },
+      {
+        "towerCondType": "TOWER_COND_CHALLENGE_LEFT_TIME_MORE_THAN",
+        "argumentListUpper": [
+          1,
+          420
+        ],
+        "argumentList": [
+          2,
+          420
+        ]
+      }
+    ],
+    "monsterLevel": 99,
+    "towerMonsterPreviewId1": 11,
+    "firstPassRewardId": 621036,
+    "levelGroupId": 147,
+    "towerMonsterPreviewId2": 12,
+    "towerBuffConfigStrList": [
+      "1:100,2:100,4:100,5:100,20:100,21:100,23:100,24:100",
+      "15:100,25:100,26:100,28:100,29:100,30:100,35:100",
+      "19:100"
+    ]
   }
 ]
