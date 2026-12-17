@@ -104142,6 +104142,7 @@
     "descTextMapHash": 2886472717,
     "failSettleCountdownTime": 30,
     "id": 178,
+    "passRewardPreviewID": 15071,
     "levelConfigMap": {
       "2166": 100
     },
@@ -104187,6 +104188,7 @@
     "descTextMapHash": 2370262157,
     "failSettleCountdownTime": 30,
     "id": 179,
+    "passRewardPreviewID": 15072,
     "levelConfigMap": {
       "2166": 100
     },
@@ -104232,6 +104234,7 @@
     "descTextMapHash": 2131881445,
     "failSettleCountdownTime": 30,
     "id": 180,
+    "passRewardPreviewID": 15073,
     "levelConfigMap": {
       "2166": 100
     },
@@ -104277,6 +104280,7 @@
     "descTextMapHash": 3540498517,
     "failSettleCountdownTime": 30,
     "id": 181,
+    "passRewardPreviewID": 15074,
     "levelConfigMap": {
       "2166": 100
     },
