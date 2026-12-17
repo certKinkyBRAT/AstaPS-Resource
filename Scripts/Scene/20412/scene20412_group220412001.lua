@@ -1,4 +1,4 @@
--- Single-stage fallback for dungeon pass condition 409.
+-- Keep one actor across all stages for dungeon pass condition 409.
 local base_info = { group_id = 220412001 }
 monsters = {
     -- Metatron's opening combat skills require BattleSetting pose 101.
