@@ -1,12 +1,13 @@
--- Single-stage fallback for dungeon pass condition 409.
+-- Keep one actor across all stages for dungeon pass condition 409.
 local base_info = { group_id = 220412001 }
 monsters = {
-    { config_id = 1001, monster_id = 29170103, level = 1,
-      pos = { x = 500, y = 250.014, z = 1489 }, rot = { x = 0, y = 0, z = 0 } }
+    -- Metatron's opening combat skills require BattleSetting pose 101.
+    { config_id = 1001, monster_id = 29170103, level = 1, pose_id = 101,
+      pos = { x = 22, y = 1292, z = -15120.94 }, rot = { x = 0, y = 90, z = 0 } }
 }
 gadgets = {
     { config_id = 1002, gadget_id = 70210106, level = 1, persistent = true,
-      pos = { x = 500, y = 250.014, z = 1498 }, rot = { x = 0, y = 0, z = 0 },
+      pos = { x = 22, y = 1292, z = -15120.94 }, rot = { x = 0, y = 90, z = 0 },
       boss_chest = { monster_config_id = 1001, resin = 60, life_time = 1800, take_num = 1 } }
 }
 npcs = {}
