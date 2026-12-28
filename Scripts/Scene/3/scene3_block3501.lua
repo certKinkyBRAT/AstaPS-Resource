@@ -1,4 +1,5 @@
 groups = {
+    { id = 133501213, area = 5, pos = { x = -1658.999, y = 114.679, z = 8384.092 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133501177, area = 5, pos = { x = -1533.370, y = 123.200, z = 8456.580 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133501238, area = 5, pos = { x = -1506.725, y = 248.230, z = 9070.363 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133501209, area = 5, pos = { x = -1919.000, y = 0.000, z = 9087.200 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
